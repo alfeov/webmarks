@@ -56,7 +56,12 @@ services:
     depends_on:
       nextjs-app:
         condition: service_started
-  # add test config command
+    healthcheck:
+      test: ['CMD-SHELL', 'nginx -t']
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   pgdata:

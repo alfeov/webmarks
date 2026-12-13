@@ -6,11 +6,20 @@ import { getUserMarks } from '@/entities/mark/api/getUserMarks'
 import { MarkItem } from '@/entities/mark/ui/MarkItem'
 import { getUserTag } from '@/entities/tag/api/getUserTag'
 import { MarkDropdownMenu } from '@/features/manage-mark/ui/MarkDropdownMenu'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import { TEST_IDS } from '@/shared/config/testids'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { verifySession } from '@/shared/lib/session'
-import { ErrorEmpty } from '@/shared/ui/ErrorEmpty'
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/shared/ui/empty'
 
 import { MarkGrid } from './MarkGrid'
+
+import { FaceSlightlyFrowning } from 'lucide-react'
 
 interface MarkListProps {
   params?: Promise<{
@@ -31,10 +40,18 @@ export async function MarkList({ params, searchParams }: MarkListProps) {
   const session = await verifySession()
   if (!session) {
     return (
-      <ErrorEmpty
-        title={t('unauthorizedTitle')}
-        description={t('unauthorizedDescription')}
-      />
+      <Empty
+        className='h-full'
+        data-testid={TEST_IDS.STATIC.MARKS_UNAUTHORIZED_MESSAGE}
+      >
+        <EmptyHeader>
+          <EmptyMedia variant='icon'>
+            <FaceSlightlyFrowning />
+          </EmptyMedia>
+          <EmptyTitle>{t('unauthorizedTitle')}</EmptyTitle>
+          <EmptyDescription>{t('unauthorizedDescription')}</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
     )
   }
 
@@ -52,7 +69,7 @@ export async function MarkList({ params, searchParams }: MarkListProps) {
   if (tagId && !tag) return notFound()
 
   return Boolean(marks.length) ? (
-    <MarkGrid>
+    <MarkGrid data-testid={TEST_IDS.STATIC.MARK_LIST}>
       {marks.map((mark) => (
         <ViewTransition
           name={mark.id}
@@ -69,11 +86,21 @@ export async function MarkList({ params, searchParams }: MarkListProps) {
       ))}
     </MarkGrid>
   ) : (
-    <ErrorEmpty
-      title={t('notFoundTitle')}
-      description={
-        resultQuery ? t('notFoundByQueryDescription') : t('notFoundDescription')
-      }
-    />
+    <Empty
+      className='h-full'
+      data-testid={TEST_IDS.STATIC.MARKS_NOT_FOUND_MESSAGE}
+    >
+      <EmptyHeader>
+        <EmptyMedia variant='icon'>
+          <FaceSlightlyFrowning />
+        </EmptyMedia>
+        <EmptyTitle>{t('notFoundTitle')}</EmptyTitle>
+        <EmptyDescription>
+          {resultQuery
+            ? t('notFoundByQueryDescription')
+            : t('notFoundDescription')}
+        </EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   )
 }

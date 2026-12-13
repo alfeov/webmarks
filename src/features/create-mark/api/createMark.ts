@@ -1,13 +1,17 @@
 import 'server-only'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { prisma } from '@/shared/lib/prisma'
-import { Prisma, Tag, WebMark } from '@/shared/lib/prisma/generated/client'
+import {
+  Prisma,
+  type Tag,
+  type WebMark,
+} from '@/shared/lib/prisma/generated/client'
 
 type CreateMarkParams = Pick<
   WebMark,
   'title' | 'description' | 'url' | 'logoUrl' | 'userId'
-> & { tagId: Tag['id'] | null }
+> & { tagId?: Tag['id'] }
 
 export async function createMark({
   tagId,
@@ -24,7 +28,7 @@ export async function createMark({
         title,
         url,
         description,
-        logoUrl: logoUrl ?? null,
+        logoUrl: logoUrl,
         tags: tagId
           ? {
               connect: {
@@ -32,6 +36,9 @@ export async function createMark({
               },
             }
           : undefined,
+      },
+      include: {
+        tags: true,
       },
     })
 

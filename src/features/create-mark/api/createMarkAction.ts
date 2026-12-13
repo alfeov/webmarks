@@ -2,18 +2,21 @@
 
 import { updateTag } from 'next/cache'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import { CreateMarkFormSchema } from '@/features/create-mark/lib/CreateMarkFormSchema'
+import type {
+  CreateMark,
+  CreateMarkFormState,
+} from '@/features/create-mark/model/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { verifySession } from '@/shared/lib/session'
 import { validateFormData } from '@/shared/lib/utils/validateFormData'
 
-import { CreateMarkFormSchema } from '../lib/CreateMarkFormSchema'
-import { CreateMark, CreateMarkFormState } from '../model/types'
 import { createMark } from './createMark'
 
 export async function createMarkAction(
-  defaultTagId: Tag['id'] | null,
-  prevState: CreateMarkFormState,
+  defaultTagId: Tag['id'] | undefined,
+  _prevState: CreateMarkFormState,
   data: CreateMark,
 ) {
   // check auth
@@ -41,7 +44,6 @@ export async function createMarkAction(
     userId: session.userId,
     ...validatedData,
     logoUrl: validatedData.logoUrl ?? null,
-    // if on the tag page then connect to tag
     tagId: defaultTagId,
   })
   if (!result.data)

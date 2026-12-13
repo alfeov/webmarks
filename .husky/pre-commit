@@ -1,2 +1,4 @@
-pn type
-pn nano-staged
+#!/usr/bin/env sh
+
+pnpm type
+pnpm nano-staged

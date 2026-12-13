@@ -1,3 +1,7 @@
+html {
+  overflow-y: hidden;
+}
+
 /* Prevent ViewTransition with prefers-reduced-motion setting */
 
 @media (prefers-reduced-motion) {
@@ -5,6 +9,19 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Prevent ViewTransition animation overflowing */
+
+@supports (view-transition-group: contain) {
+  .scroll-container {
+    view-transition-name: content-scroll;
+    view-transition-group: contain;
+  }
+
+  ::view-transition-group-children(content-scroll) {
+    overflow: clip;
   }
 }
 

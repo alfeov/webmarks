@@ -2,25 +2,19 @@
 
 import { updateTag } from 'next/cache'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
-import { WebMark } from '@/shared/lib/prisma/generated/client'
+import { IdsSchema } from '@/features/manage-mark/lib/IdsSchema'
+import type { ChangeMarkTagsFormState } from '@/features/manage-mark/model/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
+import type { WebMark } from '@/shared/lib/prisma/generated/client'
 import { verifySession } from '@/shared/lib/session'
 
-import { IdsSchema } from '../lib/IdsSchema'
-import { ChangeMarkTagsFormState } from '../model/types'
 import { setUserMarkTags } from './setUserMarkTags'
 
 export async function changeMarkTagsAction(
-  markId: WebMark['id'] | undefined,
-  prevState: ChangeMarkTagsFormState,
+  markId: WebMark['id'],
+  _prevState: ChangeMarkTagsFormState,
   formData: FormData,
 ) {
-  if (!markId)
-    return {
-      isSuccess: false,
-      message: MESSAGE_CODES.INVALID_ID,
-    }
-
   // check auth
   const session = await verifySession()
   if (!session)

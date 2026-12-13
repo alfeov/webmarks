@@ -3,14 +3,15 @@
 import { useTranslations } from 'next-intl'
 import { useActionState } from 'react'
 
+import { deleteMarkAction } from '@/features/manage-mark/api/deleteMarkAction'
+import type { DeleteMarkFormState } from '@/features/manage-mark/model/types'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useCloseDialogOn } from '@/shared/lib/hooks/useCloseDialogOn'
+import { useFetchingIndicatorManager } from '@/shared/lib/hooks/useFetchingIndicatorManager'
 import { useNotificationManager } from '@/shared/lib/hooks/useNotificationManager'
-import { WebMark } from '@/shared/lib/prisma/generated/client'
+import type { WebMark } from '@/shared/lib/prisma/generated/client'
 import { Button } from '@/shared/ui/button'
 import { FieldDescription, FieldLegend, FieldSet } from '@/shared/ui/field'
-
-import { deleteMarkAction } from '../api/deleteMarkAction'
-import { DeleteMarkFormState } from '../model/types'
 
 const initialState: DeleteMarkFormState = {
   isSuccess: false,
@@ -22,6 +23,7 @@ export function DeleteMarkForm({ markId }: { markId: WebMark['id'] }) {
     initialState,
   )
   useNotificationManager(state.message, state.isSuccess, !isPending)
+  useFetchingIndicatorManager(isPending)
   useCloseDialogOn(state.isSuccess)
 
   const t = useTranslations('DeleteMarkForm')
@@ -31,7 +33,9 @@ export function DeleteMarkForm({ markId }: { markId: WebMark['id'] }) {
       <FieldSet disabled={isPending}>
         <FieldLegend>{t('formTitle')}</FieldLegend>
         <FieldDescription>{t('formDescription')}</FieldDescription>
-        <Button type='submit'>{t('submit')}</Button>
+        <Button type='submit' data-testid={TEST_IDS.CLICKABLE.BUTTON.SUBMIT}>
+          {t('submit')}
+        </Button>
       </FieldSet>
     </form>
   )

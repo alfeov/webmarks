@@ -1,15 +1,15 @@
 'use server'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { SigninFormSchema } from '@/features/signin/lib/SigninFormSchema'
+import type { SigninFormState } from '@/features/signin/model/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { createSession } from '@/shared/lib/session'
 import { validateFormData } from '@/shared/lib/utils/validateFormData'
 
-import { SigninFormSchema } from '../lib/SigninFormSchema'
-import type { SigninFormState } from '../model/types'
 import { verifyUser } from './verifyUser'
 
 export async function signinAction(
-  prevState: SigninFormState,
+  _prevState: SigninFormState,
   formData: FormData,
 ) {
   // zod validation
@@ -25,7 +25,10 @@ export async function signinAction(
     }
 
   // finding user in db and compare password
-  const { data, error } = await verifyUser(validatedData)
+  const { data, error } = await verifyUser({
+    email: validatedData.signinEmail,
+    password: validatedData.signinPassword,
+  })
   if (!data)
     return {
       isSuccess: false,

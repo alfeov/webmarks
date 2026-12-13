@@ -1,8 +1,12 @@
 import 'server-only'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { prisma } from '@/shared/lib/prisma'
-import { Prisma, Tag, WebMark } from '@/shared/lib/prisma/generated/client'
+import {
+  Prisma,
+  type Tag,
+  type WebMark,
+} from '@/shared/lib/prisma/generated/client'
 
 type SetUserMarkTagsParams = Pick<WebMark, 'id' | 'userId'> & {
   tagIds: Tag['id'][]
@@ -35,6 +39,9 @@ export async function setUserMarkTags({
       where: {
         id,
         userId,
+      },
+      include: {
+        tags: true,
       },
     })
 

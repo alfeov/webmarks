@@ -4,14 +4,15 @@ import { useParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useActionState } from 'react'
 
+import { deleteTagAction } from '@/features/manage-tag/api/deleteTagAction'
+import type { DeleteTagFormState } from '@/features/manage-tag/model/types'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useCloseDialogOn } from '@/shared/lib/hooks/useCloseDialogOn'
+import { useFetchingIndicatorManager } from '@/shared/lib/hooks/useFetchingIndicatorManager'
 import { useNotificationManager } from '@/shared/lib/hooks/useNotificationManager'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { Button } from '@/shared/ui/button'
 import { FieldDescription, FieldLegend, FieldSet } from '@/shared/ui/field'
-
-import { deleteTagAction } from '../api/deleteTagAction'
-import type { DeleteTagFormState } from '../model/types'
 
 const initialState: DeleteTagFormState = {
   isSuccess: false,
@@ -27,6 +28,7 @@ export function DeleteTagForm({ tagId }: { tagId: Tag['id'] }) {
     deleteTagAction.bind(null, tagId, params.tagId === tagId, locale),
     initialState,
   )
+  useFetchingIndicatorManager(isPending)
   useNotificationManager(state.message, state.isSuccess, !isPending)
   useCloseDialogOn(state.isSuccess)
 
@@ -35,7 +37,9 @@ export function DeleteTagForm({ tagId }: { tagId: Tag['id'] }) {
       <FieldSet disabled={isPending}>
         <FieldLegend>{t('formTitle')}</FieldLegend>
         <FieldDescription>{t('formDescription')}</FieldDescription>
-        <Button type='submit'>{t('submit')}</Button>
+        <Button type='submit' data-testid={TEST_IDS.CLICKABLE.BUTTON.SUBMIT}>
+          {t('submit')}
+        </Button>
       </FieldSet>
     </form>
   )

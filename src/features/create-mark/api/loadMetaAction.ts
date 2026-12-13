@@ -1,15 +1,15 @@
 'use server'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { LoadMetaFormSchema } from '@/features/create-mark/lib/LoadMetaFormSchema'
+import type { LoadMetaFormState } from '@/features/create-mark/model/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { verifySession } from '@/shared/lib/session'
 import { validateFormData } from '@/shared/lib/utils/validateFormData'
 
-import { LoadMetaFormSchema } from '../lib/LoadMetaFormSchema'
-import { LoadMetaFormState } from '../model/types'
 import { getMetadata } from './getMetadata'
 
 export async function loadMetaAction(
-  prevState: LoadMetaFormState,
+  _prevState: LoadMetaFormState,
   formData: FormData,
 ): Promise<LoadMetaFormState> {
   // check auth
@@ -33,30 +33,17 @@ export async function loadMetaAction(
     }
 
   // get metadata with api
-  const metadata = await getMetadata(validatedData.url)
-  if (!metadata)
+  const metadata = await getMetadata(validatedData.loadUrl)
+  if (!metadata.data)
     return {
       isSuccess: false,
-      message: MESSAGE_CODES.LOAD_META_ERROR,
-    }
-
-  // check at least one field existence
-  const { url, title, description, favicon } = metadata
-  if (!url && !title && !description && !favicon)
-    return {
-      isSuccess: false,
-      message: MESSAGE_CODES.LOAD_META_ERROR,
+      message: metadata.error,
     }
 
   // return success
   return {
     isSuccess: true,
     message: MESSAGE_CODES.LOAD_META_SUCCESS,
-    data: {
-      title,
-      url,
-      description,
-      logoUrl: favicon,
-    },
+    data: metadata.data,
   }
 }

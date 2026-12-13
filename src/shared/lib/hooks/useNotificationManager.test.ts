@@ -1,0 +1,53 @@
+import { MESSAGE_CODES, type MessageCode } from '@/shared/api/constants'
+import { showToast } from '@/shared/lib/utils/showToast'
+import { renderHookWithProviders } from '@/test/helpers/renderHookWithProviders'
+
+import { useNotificationManager } from './useNotificationManager'
+
+vi.mock('@/shared/lib/utils/showToast')
+
+describe('useNotificationManager', () => {
+  it('should show toast when trigger is fire and message is provided', () => {
+    const message = MESSAGE_CODES.INVALID_ID
+    const isSuccess = false
+    renderHookWithProviders(useNotificationManager, [message, isSuccess, true])
+
+    expect(showToast).toHaveBeenCalledWith('errorTitle', message, isSuccess)
+  })
+
+  it('should call showToast with success title when provided isSuccess', () => {
+    const message = MESSAGE_CODES.COPY_SUCCESS
+    const isSuccess = true
+    renderHookWithProviders(useNotificationManager, [message, isSuccess, true])
+
+    expect(showToast).toHaveBeenCalledWith('successTitle', message, isSuccess)
+  })
+  it('should not call showToast when trigger is false', () => {
+    renderHookWithProviders(useNotificationManager, [
+      MESSAGE_CODES.COPY_SUCCESS,
+      true,
+      false,
+    ])
+
+    expect(showToast).not.toHaveBeenCalled()
+  })
+  it('should not call showToast when message is null and trigger is true', () => {
+    renderHookWithProviders(useNotificationManager, [null, true, true])
+
+    expect(showToast).not.toHaveBeenCalled()
+  })
+  it('should re-fire showToast when message is changed and trigger is not', () => {
+    const message: MessageCode = MESSAGE_CODES.USER_EXISTS
+    const { rerender } = renderHookWithProviders(useNotificationManager, [
+      message,
+      true,
+      true,
+    ])
+
+    expect(showToast).toHaveBeenCalledTimes(1)
+
+    rerender([MESSAGE_CODES.COPY_ERROR, true, true])
+
+    expect(showToast).toHaveBeenCalledTimes(2)
+  })
+})

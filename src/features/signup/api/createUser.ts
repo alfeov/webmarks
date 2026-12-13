@@ -3,10 +3,10 @@ import 'server-only'
 import bcrypt from 'bcrypt'
 
 import { SafeUserData } from '@/entities/user/lib/SafeUserData'
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { prisma } from '@/shared/lib/prisma'
 import { Prisma } from '@/shared/lib/prisma/generated/client'
-import { UserCreateInput } from '@/shared/lib/prisma/generated/models'
+import type { UserCreateInput } from '@/shared/lib/prisma/generated/models'
 import { saltOrRounds } from '@/shared/lib/session/constants'
 
 export async function createUser({ password, ...userData }: UserCreateInput) {

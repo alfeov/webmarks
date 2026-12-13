@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
 
+  agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
 
@@ -38,6 +39,10 @@ const nextConfig: NextConfig = {
     fetches: {
       fullUrl: true,
     },
+  },
+
+  experimental: {
+    agentUpgrade: false,
   },
 }
 

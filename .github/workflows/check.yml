@@ -4,7 +4,10 @@ on:
     branches:
       - main
       - dev
-      - ci/cd
+  pull_request:
+    branches:
+      - main
+      - dev
 
 jobs:
   check-and-test:

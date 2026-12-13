@@ -3,16 +3,17 @@
 import { useTranslations } from 'next-intl'
 import { useActionState } from 'react'
 
+import { editTagAction } from '@/features/manage-tag/api/editTagAction'
+import { EDIT_TAG_FORM } from '@/features/manage-tag/lib/constants'
+import type { EditTagFormState } from '@/features/manage-tag/model/types'
+import { InputField } from '@/shared/components/InputField'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useCloseDialogOn } from '@/shared/lib/hooks/useCloseDialogOn'
+import { useFetchingIndicatorManager } from '@/shared/lib/hooks/useFetchingIndicatorManager'
 import { useNotificationManager } from '@/shared/lib/hooks/useNotificationManager'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { Button } from '@/shared/ui/button'
 import { FieldDescription, FieldLegend, FieldSet } from '@/shared/ui/field'
-import { InputField } from '@/shared/ui/InputField'
-
-import { editTagAction } from '../api/editTagAction'
-import { EDIT_TAG_FORMDATA } from '../lib/constants'
-import type { EditTagFormState } from '../model/types'
 
 type EditTagFormProps = Tag
 
@@ -25,6 +26,7 @@ export function EditTagForm({ ...tag }: EditTagFormProps) {
     editTagAction.bind(null, tag.id),
     initialState,
   )
+  useFetchingIndicatorManager(isPending)
   useNotificationManager(state.message, state.isSuccess, !isPending)
   useCloseDialogOn(state.isSuccess)
 
@@ -40,10 +42,12 @@ export function EditTagForm({ ...tag }: EditTagFormProps) {
           label={t('label')}
           req
           placeholder={tag.title}
-          name={EDIT_TAG_FORMDATA.TITLE}
+          name={EDIT_TAG_FORM.TITLE}
           errors={state.errors?.title}
         />
-        <Button type='submit'>{t('submit')}</Button>
+        <Button type='submit' data-testid={TEST_IDS.CLICKABLE.BUTTON.SUBMIT}>
+          {t('submit')}
+        </Button>
       </FieldSet>
     </form>
   )

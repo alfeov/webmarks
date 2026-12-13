@@ -2,9 +2,19 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const nextConfig: NextConfig = {
-  // output: 'standalone', // turn on to deploy with Docker
+  // For deploy with Docker
+  output: 'standalone',
+
+  // increase build speed
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+
+  agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
+
+  // svgr
   turbopack: {
     rules: {
       '*.svg': {
@@ -12,18 +22,27 @@ const nextConfig: NextConfig = {
         as: '*.js',
       },
     },
+    ignoreIssue: [
+      {
+        // Bundler does not know about ::view-transition-group-children()
+        path: /globals\.css$/,
+        description: /view-transition-group-children/,
+      },
+    ],
   },
+
   poweredByHeader: false,
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
   compress: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   logging: {
     fetches: {
       fullUrl: true,
     },
+  },
+
+  experimental: {
+    agentUpgrade: false,
   },
 }
 

@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { prisma } from '@/shared/lib/prisma'
-import { Prisma, WebMark } from '@/shared/lib/prisma/generated/client'
+import { Prisma, type WebMark } from '@/shared/lib/prisma/generated/client'
 
 type ToggleUserMarkPinnedParams = Pick<WebMark, 'id' | 'pinned' | 'userId'>
 
@@ -36,9 +36,6 @@ export async function toggleUserMarkPinned({
           error: MESSAGE_CODES.MARK_NOT_FOUND,
         }
       }
-    }
-
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
     }
     return {
       error: MESSAGE_CODES.INTERNAL_ERROR,

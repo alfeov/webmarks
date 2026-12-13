@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl'
 
 import { EditAvatarForm } from '@/features/manage-profile/ui/EditAvatarForm'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useDialogContext } from '@/shared/lib/contexts/DialogContext'
-import { User } from '@/shared/lib/prisma/generated/client'
+import type { User } from '@/shared/lib/prisma/generated/client'
 import { DropdownMenuItem } from '@/shared/ui/dropdown-menu'
 
 export function EditAvatarDropdownItem({ avatarUrl }: Pick<User, 'avatarUrl'>) {
@@ -14,6 +15,7 @@ export function EditAvatarDropdownItem({ avatarUrl }: Pick<User, 'avatarUrl'>) {
 
   return (
     <DropdownMenuItem
+      data-testid={TEST_IDS.CLICKABLE.BUTTON.EDIT_AVATAR}
       onClick={() => openDialog(<EditAvatarForm avatarUrl={avatarUrl} />)}
     >
       {t('items.editAvatar')}

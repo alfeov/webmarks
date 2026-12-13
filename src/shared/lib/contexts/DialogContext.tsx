@@ -1,46 +1,49 @@
 'use client'
 
-import { createContext, useState } from 'react'
+import { createContext, useCallback, useMemo, useState } from 'react'
 
-import { UniversalDialog } from '@/shared/ui/UniversalDialog'
-
-import { createUseContextHook } from '../utils/createUseContextHook'
+import { UniversalDialog } from '@/shared/components/UniversalDialog'
+import { createUseContextHook } from '@/shared/lib/utils/createUseContextHook'
 
 type DialogContextValue = {
-  isDialogOpen: boolean
   openDialog: (dialogContent: React.ReactNode) => void
   closeDialog: () => void
 }
 
 const DialogContext = createContext<null | DialogContextValue>(null)
 
-type DialogProviderProps = {
-  initialOpen?: boolean
+export type DialogProviderProps = {
+  initialDialogOpen?: boolean
   initialDialogContent?: React.ReactNode
   children: React.ReactNode
 }
 
 export function DialogProvider({
-  initialOpen = false,
+  initialDialogOpen = false,
   initialDialogContent = null,
   children,
 }: DialogProviderProps) {
-  const [isDialogOpen, setIsDialogOpen] = useState(initialOpen)
+  const [isDialogOpen, setIsDialogOpen] = useState(initialDialogOpen)
   const [dialogContent, setDialogContent] =
     useState<React.ReactNode>(initialDialogContent)
 
-  const openDialog = (dialogContent: React.ReactNode) => {
+  const openDialog = useCallback((dialogContent: React.ReactNode) => {
     setDialogContent(dialogContent)
     setIsDialogOpen(true)
-  }
-  const closeDialog = () => {
+  }, [])
+  const closeDialog = useCallback(() => {
     setIsDialogOpen(false)
-  }
+  }, [])
+
+  const value = useMemo(
+    () => ({ openDialog, closeDialog }),
+    [openDialog, closeDialog],
+  )
 
   return (
-    <DialogContext value={{ isDialogOpen, openDialog, closeDialog }}>
+    <DialogContext value={value}>
       {children}
-      <UniversalDialog dialogContent={dialogContent} />
+      <UniversalDialog dialogContent={dialogContent} isOpen={isDialogOpen} />
     </DialogContext>
   )
 }

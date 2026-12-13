@@ -64,8 +64,8 @@ playwright.config.*
 # Docker configuration files (not needed inside build context)
 Dockerfile*
 .dockerignore
-compose.yaml
-compose.yml
+compose*.yaml
+compose*.yml
 docker-compose*.yaml
 docker-compose*.yml
 
@@ -115,6 +115,9 @@ stylelint.config.*
 ehthumbs.db
 Thumbs.db
 Desktop.ini
+
+# Prisma
+prisma/generated/
 
 # AI/ML tool metadata and configs
 .cursor/

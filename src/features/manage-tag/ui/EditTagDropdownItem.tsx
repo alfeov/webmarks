@@ -2,8 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 
+import { TEST_IDS } from '@/shared/config/testids'
 import { useDialogContext } from '@/shared/lib/contexts/DialogContext'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { DropdownMenuItem } from '@/shared/ui/dropdown-menu'
 
 import { EditTagForm } from './EditTagForm'
@@ -16,7 +17,10 @@ export function EditTagDropdownItem({ ...tag }: EditTagDropdownItemProps) {
   const t = useTranslations('TagDropdownMenu')
 
   return (
-    <DropdownMenuItem onClick={() => openDialog(<EditTagForm {...tag} />)}>
+    <DropdownMenuItem
+      data-testid={TEST_IDS.CLICKABLE.BUTTON.EDIT_TAG}
+      onClick={() => openDialog(<EditTagForm {...tag} />)}
+    >
       {t('items.edit')}
     </DropdownMenuItem>
   )

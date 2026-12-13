@@ -1,39 +1,35 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useActionState } from 'react'
+import { startTransition, useActionState } from 'react'
 
+import { toggleMarkPinnedAction } from '@/features/manage-mark/api/toggleMarkPinnedAction'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useFetchingIndicatorManager } from '@/shared/lib/hooks/useFetchingIndicatorManager'
-import { WebMark } from '@/shared/lib/prisma/generated/client'
+import type { WebMark } from '@/shared/lib/prisma/generated/client'
 import { DropdownMenuItem } from '@/shared/ui/dropdown-menu'
-
-import { toggleMarkPinnedAction } from '../api/toggleMarkPinnedAction'
-import type { PinMarkFormState } from '../model/types'
 
 type PinMarkDropdownItemProps = Pick<WebMark, 'id' | 'pinned'>
 
-const initialState = {
-  isSuccess: false,
-}
-
 export function PinMarkDropdownItem({ id, pinned }: PinMarkDropdownItemProps) {
-  const [_, formAction, isPending] = useActionState<PinMarkFormState>(
+  const [_, formAction, isPending] = useActionState(
     toggleMarkPinnedAction.bind(null, { id, pinned }),
-    initialState,
+    undefined,
   )
   useFetchingIndicatorManager(isPending)
 
   const t = useTranslations('MarkDropdownMenu')
 
   return (
-    <form action={formAction}>
-      <fieldset disabled={isPending}>
-        <button type='submit' className='w-full'>
-          <DropdownMenuItem>
-            {pinned ? t('items.unpin') : t('items.pin')}
-          </DropdownMenuItem>
-        </button>
-      </fieldset>
-    </form>
+    <DropdownMenuItem
+      onClick={() => {
+        startTransition(() => {
+          formAction()
+        })
+      }}
+      data-testid={TEST_IDS.CLICKABLE.BUTTON.PIN_MARK}
+    >
+      {pinned ? t('items.unpin') : t('items.pin')}
+    </DropdownMenuItem>
   )
 }

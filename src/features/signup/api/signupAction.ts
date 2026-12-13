@@ -1,11 +1,11 @@
 'use server'
 
-import { MESSAGE_CODES } from '@/shared/api/types'
+import { SignupFormSchema } from '@/features/signup/lib/SignupFormSchema'
+import type { SignupFormState } from '@/features/signup/model/types'
+import { MESSAGE_CODES } from '@/shared/api/constants'
 import { createSession } from '@/shared/lib/session'
 import { validateFormData } from '@/shared/lib/utils/validateFormData'
 
-import { SignupFormSchema } from '../lib/SignupFormSchema'
-import type { SignupFormState } from '../model/types'
 import { createUser } from './createUser'
 
 export async function signupAction(_: SignupFormState, formData: FormData) {
@@ -22,8 +22,11 @@ export async function signupAction(_: SignupFormState, formData: FormData) {
     }
 
   // hash password and create user in DB
-  const { confirmPassword, ...restUserData } = validatedData
-  const { data: user, error } = await createUser(restUserData)
+  const { data: user, error } = await createUser({
+    username: validatedData.username,
+    email: validatedData.signupEmail,
+    password: validatedData.signupPassword,
+  })
   if (!user)
     return {
       isSuccess: false,

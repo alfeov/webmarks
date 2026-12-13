@@ -3,15 +3,16 @@
 import { useTranslations } from 'next-intl'
 import { useActionState } from 'react'
 
+import { createTagAction } from '@/features/create-tag/api/createTagAction'
+import { CREATE_TAG_FORM } from '@/features/create-tag/lib/constants'
+import type { CreateTagFormState } from '@/features/create-tag/model/types'
+import { InputField } from '@/shared/components/InputField'
+import { TEST_IDS } from '@/shared/config/testids'
 import { useCloseDialogOn } from '@/shared/lib/hooks/useCloseDialogOn'
+import { useFetchingIndicatorManager } from '@/shared/lib/hooks/useFetchingIndicatorManager'
 import { useNotificationManager } from '@/shared/lib/hooks/useNotificationManager'
 import { Button } from '@/shared/ui/button'
 import { FieldDescription, FieldLegend, FieldSet } from '@/shared/ui/field'
-import { InputField } from '@/shared/ui/InputField'
-
-import { createTagAction } from '../api/createTagAction'
-import { CREATE_TAG_FORMDATA } from '../lib/constants'
-import { CreateTagFormState } from '../model/types'
 
 const initialState: CreateTagFormState = {
   isSuccess: false,
@@ -23,6 +24,7 @@ export function CreateTagForm() {
     initialState,
   )
   useNotificationManager(state.message, state.isSuccess, !isPending)
+  useFetchingIndicatorManager(isPending)
   useCloseDialogOn(state.isSuccess)
 
   const t = useTranslations('CreateTagForm')
@@ -37,10 +39,12 @@ export function CreateTagForm() {
           label={t('fields.title.label')}
           req
           placeholder={t('fields.title.placeholder')}
-          name={CREATE_TAG_FORMDATA.TITLE}
+          name={CREATE_TAG_FORM.TITLE}
           errors={state.errors?.title}
         />
-        <Button type='submit'>{t('submit')}</Button>
+        <Button type='submit' data-testid={TEST_IDS.CLICKABLE.BUTTON.SUBMIT}>
+          {t('submit')}
+        </Button>
       </FieldSet>
     </form>
   )

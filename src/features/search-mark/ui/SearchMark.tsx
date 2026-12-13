@@ -1,6 +1,7 @@
 import Form from 'next/form'
 import { useTranslations } from 'next-intl'
 
+import { SEARCH_MARK_FORM } from '@/features/search-mark/lib/constants'
 import {
   InputGroup,
   InputGroupAddon,
@@ -15,7 +16,11 @@ export function SearchMark() {
   return (
     <Form action=''>
       <InputGroup>
-        <InputGroupInput name='query' placeholder={t('placeholder')} />
+        <InputGroupInput
+          name={SEARCH_MARK_FORM.QUERY}
+          placeholder={t('placeholder')}
+          data-testid={`${SEARCH_MARK_FORM.QUERY}-input`}
+        />
         <InputGroupAddon align='inline-end'>
           <SearchButton />
         </InputGroupAddon>

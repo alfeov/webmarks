@@ -7,12 +7,12 @@ import {
   setLocalStorageData,
 } from '@/shared/lib/utils/localStorage'
 
+import { themeKey } from './constants'
 import { isThemeDark } from './isThemeDark'
 
 // ! if changing it, then change in script also
-export const themeKey = 'webmarks/theme'
 
-type Theme = 'system' | 'dark' | 'light'
+export type Theme = 'system' | 'dark' | 'light'
 
 const NEXT_THEME: Record<Theme, Theme> = {
   system: 'dark',
@@ -22,7 +22,6 @@ const NEXT_THEME: Record<Theme, Theme> = {
 
 export function useToggleTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'system'
     return getLocalStorageData<Theme>(themeKey) ?? 'system'
   })
 
@@ -30,8 +29,8 @@ export function useToggleTheme() {
     if (theme !== 'system') return
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
 
-    const onChange = () => {
-      document.documentElement.classList.toggle('dark', mql.matches)
+    const onChange = (event: MediaQueryListEvent) => {
+      document.documentElement.classList.toggle('dark', event.matches)
     }
 
     mql.addEventListener('change', onChange)

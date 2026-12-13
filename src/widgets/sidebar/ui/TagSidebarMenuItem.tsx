@@ -4,11 +4,11 @@ import { useParams } from 'next/navigation'
 import { memo } from 'react'
 
 import { TagDropdownMenu } from '@/features/manage-tag/ui/TagDropdownMenu'
+import { TEST_IDS } from '@/shared/config/testids'
 import { Link } from '@/shared/i18n/navigation'
-import { Tag } from '@/shared/lib/prisma/generated/client'
+import type { Tag } from '@/shared/lib/prisma/generated/client'
 import { SidebarMenuButton, SidebarMenuItem } from '@/shared/ui/sidebar'
-
-import { useCloseMobileSidebarOnClick } from '../lib/useCloseMobileSidebarOnClick'
+import { useCloseMobileSidebarOnClick } from '@/widgets/sidebar/lib/useCloseMobileSidebarOnClick'
 
 type TagSidebarMenuItemProps = Tag
 
@@ -19,12 +19,13 @@ export const TagSidebarMenuItem = memo(function Memoized({
   const handleClick = useCloseMobileSidebarOnClick()
 
   return (
-    <SidebarMenuItem>
+    <SidebarMenuItem data-testid={TEST_IDS.STATIC.TAG_ITEM(tag.id)}>
       <Link
         href={tag.id}
         prefetch
         className='w-full rounded-xl'
         onClick={handleClick}
+        data-testid={TEST_IDS.CLICKABLE.LINK.OPEN_TAG_PAGE(tag.id)}
       >
         <SidebarMenuButton
           className='pr-8'

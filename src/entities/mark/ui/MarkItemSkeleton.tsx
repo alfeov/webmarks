@@ -1,10 +1,10 @@
-import { AvatarSkeleton } from '@/shared/ui/AvatarSkeleton'
+import { AvatarSkeleton } from '@/shared/components/AvatarSkeleton'
 import { Card, CardContent, CardFooter, CardHeader } from '@/shared/ui/card'
 import { Skeleton } from '@/shared/ui/skeleton'
 
 export function MarkItemSkeleton() {
   return (
-    <Card>
+    <Card role='listitem'>
       <CardHeader>
         <div className='flex items-center gap-[10px]'>
           <AvatarSkeleton size='lg' />

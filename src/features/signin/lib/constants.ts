@@ -1,4 +1,4 @@
-export const SIGNIN_FORMDATA = {
-  EMAIL: 'email',
-  PASSWORD: 'password',
+export const SIGNIN_FORM = {
+  EMAIL: 'signinEmail',
+  PASSWORD: 'signinPassword',
 } as const

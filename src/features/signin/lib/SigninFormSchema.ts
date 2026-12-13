@@ -1,10 +1,11 @@
 import z from 'zod'
 
+import { EmailSchema } from '@/shared/lib/schemas/EmailSchema'
 import { PasswordSchema } from '@/shared/lib/schemas/PasswordSchema'
 
-import { SIGNIN_FORMDATA } from './constants'
+import { SIGNIN_FORM } from './constants'
 
 export const SigninFormSchema = z.object({
-  [SIGNIN_FORMDATA.EMAIL]: z.email('email.invalid'),
-  [SIGNIN_FORMDATA.PASSWORD]: PasswordSchema,
+  [SIGNIN_FORM.EMAIL]: EmailSchema,
+  [SIGNIN_FORM.PASSWORD]: PasswordSchema,
 })
